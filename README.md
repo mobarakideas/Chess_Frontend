@@ -46,6 +46,7 @@ Toggle theme using the switch 🌗
 
 ---
 
- 
+ <img width="960" height="606" alt="image" src="https://github.com/user-attachments/assets/af1c0c5e-09d9-44a3-87b9-5d1ada870658" />
+
 
 
