@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎮Chess Game</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --light-bg: #fffde7;
+      --light-text: #222;
+      --light-primary: #fdd835;
+      --dark-bg: #121212;
+      --dark-text: #fff;
+      --dark-primary: #ffeb3b;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--light-bg);
+      color: var(--light-text);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+    }
+
+    h1 {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .controls button {
+      background-color: var(--light-primary);
+      border: none;
+      padding: 10px 15px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 5px;
+      color: var(--light-text);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    body.dark .controls button {
+      background-color: var(--dark-primary);
+      color: var(--dark-text);
+    }
+
+    .controls button:hover {
+      transform: scale(1.05);
+    }
+
+    #chessboard {
+      display: grid;
+      grid-template-columns: repeat(8, 60px);
+      grid-template-rows: repeat(8, 60px);
+      gap: 0;
+      margin: 0 auto;
+      border: 3px solid #000;
+      width: 480px;
+      height: 480px;
+    }
+
+    .square {
+      width: 60px;
+      height: 60px;
+      box-sizing: border-box;
+    }
+
+    .white {
+      background-color: #ffeb3b;
+    }
+
+    .black {
+      background-color: #b6b6b6;
+    }
+
+    body.dark .white {
+      background-color: #9e9e9e;
+    }
+
+    body.dark .black {
+      background-color: #212121;
+    }
+
+    .piece {
+      width: 100%;
+      height: 100%;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      cursor: pointer;
+    }
+
+    #status {
+      text-align: center;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>♟️Chess Plaza♟️</h1>
+  <div class="controls">
+    <button onclick="chooseSide('w')">Play as White</button>
+    <button onclick="chooseSide('b')">Play as Black</button>
+    <button onclick="undoMove()">Undo</button>
+    <button onclick="resetGame()">Reset</button>
+    <button onclick="toggleTheme()">Toggle Dark Mode</button>
+  </div>
+
+  <div id="status">Choose your side to begin</div>
+
+  <div id="chessboard"></div>
+
+  <script>
+    // Initial theme loader
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
